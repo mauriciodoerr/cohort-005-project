@@ -1,6 +1,6 @@
 ---
 name: database-migrations
-description: Database schema changes — generate the migration, update the seed, reseed. Use when editing `app/db/schema.ts`, when adding or altering a table, column, or enum, or when `npm run db:seed` fails to start.
+description: Database schema changes — generate the migration, update the seed, reseed. Use when editing `app/db/schema.ts`, when adding or altering a table, column, or enum, or when `pnpm db:seed` fails to start.
 ---
 
 # Database Migrations
@@ -13,7 +13,7 @@ Disposable is also why `scripts/seed.ts` is part of every schema change rather t
 
 1. **Edit the schema** — `app/db/schema.ts`.
 
-2. **Generate the migration** — `npm run db:generate`. This writes a new numbered SQL file into `drizzle/`. Read it and confirm it says what you intended.
+2. **Generate the migration** — `pnpm db:generate`. This writes a new numbered SQL file into `drizzle/`. Read it and confirm it says what you intended.
 
 3. **Update `scripts/seed.ts`** for every table you touched:
    - **New table** — add a `DROP TABLE IF EXISTS` line to the drop block at the top of `seed()`, positioned above the tables it has foreign keys into (children drop first), and insert rows for it.
@@ -21,11 +21,11 @@ Disposable is also why `scripts/seed.ts` is part of every schema change rather t
    - **Renamed or removed column** — rename or remove it at every insert site for that table.
    - **New enum** — import it from `../app/db/schema` and use its members at the insert sites, matching how `UserRole` and `CourseStatus` are used.
 
-4. **Reseed** — `npm run db:seed`. It drops every table, replays the migrations in `drizzle/`, and reinserts. It prints a summary of row counts when it finishes.
+4. **Reseed** — `pnpm db:seed`. It drops every table, replays the migrations in `drizzle/`, and reinserts. It prints a summary of row counts when it finishes.
 
-5. **Typecheck** — `npm run typecheck`.
+5. **Typecheck** — `pnpm typecheck`.
 
-Done when every table changed in step 1 is accounted for in step 3, `npm run db:seed` prints its summary, and the typecheck passes.
+Done when every table changed in step 1 is accounted for in step 3, `pnpm db:seed` prints its summary, and the typecheck passes.
 
 ## When the seed fails to start
 
@@ -33,11 +33,11 @@ A half-applied migration can leave `data.db` in a state the seed cannot drop its
 
 ```bash
 rm -f data.db data.db-shm data.db-wal
-npm run db:seed
+pnpm db:seed
 ```
 
 Nothing is lost — the file is rebuilt from `drizzle/` and `scripts/seed.ts`.
 
-## `npm run db:migrate`
+## `pnpm db:migrate`
 
-`npm run db:migrate` applies pending migrations to the existing `data.db`, preserving the rows already in it. The seed already migrates before it inserts, so the steps above never need it. Reach for it when you specifically want to watch a migration land on existing data.
+`pnpm db:migrate` applies pending migrations to the existing `data.db`, preserving the rows already in it. The seed already migrates before it inserts, so the steps above never need it. Reach for it when you specifically want to watch a migration land on existing data.

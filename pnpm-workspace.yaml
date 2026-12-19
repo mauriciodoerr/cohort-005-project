@@ -1,0 +1,9 @@
+# Packages allowed to run their install scripts. pnpm skips the rest, and
+# better-sqlite3 does not work without its build step.
+allowBuilds:
+  better-sqlite3: true
+  esbuild: true
+  msw: false
+
+overrides:
+  dompurify: 3.4.17

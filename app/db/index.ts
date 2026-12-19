@@ -18,7 +18,7 @@ export function getSqlite() {
 }
 
 // better-sqlite3 loads its native binding the first time a database opens.
-// If npm skipped its install script (ignore-scripts=true in your npm config),
+// If pnpm skipped its install script (ignore-scripts=true in your config),
 // the binding was never built and the raw error does not say why.
 function openDatabase(filename: string) {
   try {
@@ -29,9 +29,9 @@ function openDatabase(filename: string) {
       error.message.includes("Could not locate the bindings file")
     ) {
       throw new Error(
-        "better-sqlite3's native binding is missing. npm probably skipped its " +
-          "install script (check for ignore-scripts=true in your npm config). " +
-          "Rebuild it with: npm rebuild better-sqlite3 --ignore-scripts=false",
+        "better-sqlite3's native binding is missing. pnpm probably skipped its " +
+          "install script. Remove ignore-scripts=true from your npm or pnpm " +
+          "config, then run: pnpm rebuild better-sqlite3",
         { cause: error }
       );
     }

@@ -10,8 +10,8 @@
  * exact command for that agent, and forwards to that agent's one upstream host.
  * Run it with --force to choose again.
  *
- * Run:   npm run request-logger
- *        npm run request-logger -- --force
+ * Run:   pnpm request-logger
+ *        pnpm request-logger --force
  *
  * Zero runtime dependencies — Node built-ins only.
  */
@@ -440,7 +440,7 @@ function printBanner(target: ProxyTarget): void {
   for (const warning of target.warnings) printWrapped("Warning", warning);
 
   console.log(
-    dim("  Using a different agent now? Run: npm run request-logger -- --force")
+    dim("  Using a different agent now? Run: pnpm request-logger --force")
   );
   // The tool waits on a port, so nothing tells the student it is finished.
   // Say how to stop it here, where they are already reading.
@@ -537,7 +537,7 @@ async function main(): Promise<void> {
     console.log("");
     console.log("  To follow the lesson, install one of the other agents, then run:");
     console.log("");
-    console.log(`      ${bold("npm run request-logger")}`);
+    console.log(`      ${bold("pnpm request-logger")}`);
     console.log("");
     return;
   }
@@ -574,8 +574,8 @@ function wrap(text: string, width: number): string[] {
   return lines;
 }
 
-// Only start the wizard and the server when this file is run directly (`npm
-// run request-logger`, or `tsx request-logger/proxy.ts`), not when it is
+// Only start the wizard and the server when this file is run directly (`pnpm
+// request-logger`, or `tsx request-logger/proxy.ts`), not when it is
 // imported — the tests import pure functions like upstreamConnection from
 // this module, and must not trigger the interactive wizard by doing so.
 const isMain = path.resolve(process.argv[1] ?? "") === fileURLToPath(import.meta.url);
